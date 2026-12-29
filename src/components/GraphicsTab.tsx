@@ -95,6 +95,109 @@ export const GraphicsTab: React.FC = () => {
               </div>
             )}
           </div>
+
+          <div className="field-row">
+            <div className="field">
+              <label className="field-label" htmlFor="fascia-fit-mode">
+                Fit Mode
+              </label>
+              <select
+                id="fascia-fit-mode"
+                className="input"
+                value={booth.fasciaGraphic?.fit ?? 'cover'}
+                onChange={(e) =>
+                  updateFasciaGraphic({
+                    fit: e.target.value as 'cover' | 'contain' | 'stretch',
+                  })
+                }
+              >
+                <option value="cover">Cover (Fill)</option>
+                <option value="contain">Contain (Fit)</option>
+                <option value="stretch">Stretch</option>
+              </select>
+            </div>
+            <div className="field">
+              <label className="field-label" htmlFor="fascia-bg-color">
+                Base Color
+              </label>
+              <div className="color-field">
+                <input
+                  id="fascia-bg-color"
+                  type="color"
+                  value={booth.fasciaGraphic?.bgColor || '#0f5c75'}
+                  onChange={(e) => updateFasciaGraphic({ bgColor: e.target.value })}
+                />
+                <span>{booth.fasciaGraphic?.bgColor || '#0F5C75'}</span>
+              </div>
+            </div>
+          </div>
+
+          {booth.fasciaGraphic?.dataUrl && (
+            <>
+              <div className="field">
+                <label className="field-label" htmlFor="fascia-zoom">
+                  <span>Zoom</span>
+                  <span className="mono">{Math.round((booth.fasciaGraphic.scale || 1) * 100)}%</span>
+                </label>
+                <input
+                  id="fascia-zoom"
+                  className="slider"
+                  type="range"
+                  min={0.3}
+                  max={2.5}
+                  step={0.05}
+                  value={booth.fasciaGraphic.scale || 1}
+                  onChange={(e) => updateFasciaGraphic({ scale: parseFloat(e.target.value) })}
+                />
+              </div>
+
+              <div className="field-row">
+                <div className="field">
+                  <label className="field-label" htmlFor="fascia-offset-x">
+                    <span>Offset X</span>
+                    <span className="mono">{(booth.fasciaGraphic.offsetX || 0).toFixed(2)}</span>
+                  </label>
+                  <input
+                    id="fascia-offset-x"
+                    className="slider"
+                    type="range"
+                    min={-1}
+                    max={1}
+                    step={0.02}
+                    value={booth.fasciaGraphic.offsetX || 0}
+                    onChange={(e) => updateFasciaGraphic({ offsetX: parseFloat(e.target.value) })}
+                  />
+                </div>
+                <div className="field">
+                  <label className="field-label" htmlFor="fascia-offset-y">
+                    <span>Offset Y</span>
+                    <span className="mono">{(booth.fasciaGraphic.offsetY || 0).toFixed(2)}</span>
+                  </label>
+                  <input
+                    id="fascia-offset-y"
+                    className="slider"
+                    type="range"
+                    min={-1}
+                    max={1}
+                    step={0.02}
+                    value={booth.fasciaGraphic.offsetY || 0}
+                    onChange={(e) => updateFasciaGraphic({ offsetY: parseFloat(e.target.value) })}
+                  />
+                </div>
+              </div>
+
+              <div
+                className="toggle-row"
+                onClick={() => updateFasciaGraphic({ flipX: !booth.fasciaGraphic.flipX })}
+              >
+                <span>Mirror Horizontally</span>
+                <button
+                  type="button"
+                  className={`toggle ${booth.fasciaGraphic.flipX ? 'on' : ''}`}
+                />
+              </div>
+            </>
+          )}
         </div>
       )}
 
