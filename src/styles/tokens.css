@@ -1,0 +1,118 @@
+/* ==========================================================================
+   BoothStudio 3D — Light Architectural Studio Design Tokens
+   Neutral, color-accurate UI so wall graphics & metallic CAD finishes shine.
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surface hierarchy */
+  --bg-canvas: #e9edf1;
+  --surface-panel: rgba(255, 255, 255, 0.92);
+  --surface-panel-solid: #ffffff;
+  --surface-subtle: #f4f6f8;
+  --surface-hover: #edf1f5;
+  --surface-active: #e2eaf0;
+  --surface-input: #f8fafc;
+
+  /* Borders & dividers */
+  --border-hairline: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-focus: #0f5c75;
+
+  /* Text colors */
+  --text-primary: #141b24;
+  --text-secondary: #4a5565;
+  --text-muted: #768396;
+  --text-inverse: #ffffff;
+
+  /* Brand & semantic accents */
+  --accent: #0f5c75;
+  --accent-hover: #0b485c;
+  --accent-soft: rgba(15, 92, 117, 0.10);
+  --accent-border: rgba(15, 92, 117, 0.28);
+
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.09);
+  --warning: #b76e00;
+  --warning-soft: rgba(183, 110, 0, 0.11);
+  --success: #1b7f5a;
+  --success-soft: rgba(27, 127, 90, 0.10);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+
+  /* Radii */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Layout metrics */
+  --topbar-height: 54px;
+  --drawer-width: 296px;
+  --inspector-width: 276px;
+  --bottomhud-height: 44px;
+  --panel-gap: 12px;
+
+  /* Transitions */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
+}
