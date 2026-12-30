@@ -52,6 +52,7 @@ function getPropIcon(kind: PropKind): React.ReactNode {
     case 'person_standing':
     case 'person_presenting':
     case 'person_inspecting':
+    case 'person_delta':
       return <User size={15} />;
     case 'person_seated':
       return <Users size={15} />;
