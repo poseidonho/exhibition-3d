@@ -138,6 +138,14 @@ export const PROP_CATALOG: PropCatalogEntry[] = [
     defaultColor: '#d4dbe2',
     defaultAccent: '#2f6d60',
   },
+  {
+    kind: 'person_delta',
+    category: 'people',
+    name: 'Delta Cap Mascot',
+    dims: '1.72m cap & blue shirt',
+    defaultColor: '#2e3a48',
+    defaultAccent: '#0077c8',
+  },
   // Extras
   {
     kind: 'sample_machine',
