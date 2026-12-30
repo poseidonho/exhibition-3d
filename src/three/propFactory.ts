@@ -206,6 +206,195 @@ function buildPerson(
   return g;
 }
 
+function makeDeltaLogoTexture(shirtColor = '#0077c8'): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = shirtColor;
+  ctx.fillRect(0, 0, 256, 128);
+
+  // Triangle Delta emblem (white)
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(46, 32);
+  ctx.lineTo(14, 96);
+  ctx.lineTo(78, 96);
+  ctx.closePath();
+  ctx.fill();
+
+  // Inner circle cutout
+  ctx.fillStyle = shirtColor;
+  ctx.beginPath();
+  ctx.arc(46, 74, 15, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Small inner dot
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(46, 74, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // "DELTA" wordmark
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 44px system-ui, -apple-system, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('DELTA', 92, 66);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildDeltaCharacter(pantsColor = '#2e3a48', shirtColor = '#0077c8'): THREE.Group {
+  const g = new THREE.Group();
+
+  const shirtMat = stdMat(shirtColor, 0.65, 0.04);
+  const pantsMat = stdMat(pantsColor, 0.72, 0.02);
+  const skinMat = stdMat(0xf0c9a8, 0.62, 0.0);
+  const shoeMat = stdMat(0x232a32, 0.52, 0.1);
+  const soleMat = stdMat(0xf1f5f9, 0.75, 0.0);
+  const capMat = stdMat(0x0b4f82, 0.6, 0.05);
+  const hairMat = stdMat(0x2c221c, 0.85, 0.0);
+
+  // Ground disc
+  const disc = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.26, 0.28, 0.014, 28),
+    stdMat(0xd5dce4, 0.68, 0.05)
+  );
+  disc.position.y = 0.007;
+  g.add(disc);
+
+  // Sturdy legs
+  for (const sx of [-0.125, 0.125]) {
+    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.088, 0.44, 8, 14), pantsMat);
+    leg.position.set(sx, 0.34, 0);
+    g.add(leg);
+
+    // Sneakers with white sole
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.075, 0.24), shoeMat);
+    shoe.position.set(sx, 0.058, 0.05);
+    g.add(shoe);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.022, 0.246), soleMat);
+    sole.position.set(sx, 0.02, 0.05);
+    g.add(sole);
+  }
+
+  // Round/chubby belly torso in blue shirt
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 20), shirtMat);
+  belly.scale.set(1.06, 1.18, 0.98);
+  belly.position.set(0, 0.96, 0.02);
+  g.add(belly);
+
+  // Collar trim
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.024, 10, 24), stdMat(0xffffff, 0.6, 0.0));
+  collar.rotation.x = Math.PI / 2;
+  collar.position.set(0, 1.32, 0.01);
+  g.add(collar);
+
+  // Belt
+  const belt = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.305, 0.295, 0.055, 24),
+    stdMat(0x1f252c, 0.45, 0.25)
+  );
+  belt.scale.set(1.04, 1, 0.96);
+  belt.position.set(0, 0.66, 0.02);
+  g.add(belt);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.025), stdMat(0xcbd5e1, 0.25, 0.85));
+  buckle.position.set(0, 0.66, 0.31);
+  g.add(buckle);
+
+  // Crisp Delta logo badge on front chest & back
+  const logoTex = makeDeltaLogoTexture(shirtColor);
+  const logoMat = new THREE.MeshStandardMaterial({ map: logoTex, roughness: 0.55, metalness: 0.02 });
+  const frontLogo = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.14), logoMat);
+  frontLogo.position.set(0, 1.07, 0.332);
+  frontLogo.rotation.x = -0.22;
+  g.add(frontLogo);
+
+  const backLogo = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.16), logoMat);
+  backLogo.position.set(0, 1.05, -0.288);
+  backLogo.rotation.y = Math.PI;
+  backLogo.rotation.x = 0.2;
+  g.add(backLogo);
+
+  // Chubby arms with short blue sleeves
+  for (const side of [-1, 1]) {
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.078, 0.16, 6, 12), shirtMat);
+    sleeve.position.set(side * 0.35, 1.13, 0.01);
+    sleeve.rotation.z = side * 0.38;
+    g.add(sleeve);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.24, 6, 12), skinMat);
+    forearm.position.set(side * 0.41, 0.92, 0.04);
+    forearm.rotation.set(-0.22, 0, side * 0.12);
+    g.add(forearm);
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.056, 14, 12), skinMat);
+    hand.position.set(side * 0.43, 0.77, 0.08);
+    g.add(hand);
+  }
+
+  // Neck & friendly round head
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.095, 0.09, 14), skinMat);
+  neck.position.set(0, 1.35, 0.01);
+  g.add(neck);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 20), skinMat);
+  head.scale.set(1.02, 1.04, 1.0);
+  head.position.set(0, 1.50, 0.02);
+  g.add(head);
+
+  // Subtle hair ring at sides/back
+  const hair = new THREE.Mesh(
+    new THREE.SphereGeometry(0.158, 18, 12, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.28),
+    hairMat
+  );
+  hair.position.set(0, 1.50, 0.01);
+  g.add(hair);
+
+  // Simple eyes & smile facing +Z
+  const eyeMat = stdMat(0x1e252e, 0.35, 0.05);
+  for (const ex of [-0.055, 0.055]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), eyeMat);
+    eye.position.set(ex, 1.50, 0.165);
+    g.add(eye);
+  }
+
+  // Baseball cap crown + visor brim
+  const capCrown = new THREE.Mesh(
+    new THREE.SphereGeometry(0.168, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    capMat
+  );
+  capCrown.position.set(0, 1.525, 0.015);
+  g.add(capCrown);
+
+  const capButton = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), stdMat(0xffffff, 0.4, 0.05));
+  capButton.position.set(0, 1.695, 0.015);
+  g.add(capButton);
+
+  // Curved visor brim pointing forward (+Z)
+  const brim = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.168, 0.168, 0.018, 24, 1, false, -Math.PI * 0.45, Math.PI * 0.9),
+    capMat
+  );
+  brim.scale.set(0.95, 1, 1.32);
+  brim.position.set(0, 1.545, 0.12);
+  brim.rotation.x = 0.08;
+  g.add(brim);
+
+  // Tiny white Delta triangle patch on front of cap
+  const capBadge = new THREE.Mesh(
+    new THREE.ConeGeometry(0.026, 0.04, 3),
+    stdMat(0xffffff, 0.4, 0.0)
+  );
+  capBadge.position.set(0, 1.60, 0.168);
+  capBadge.rotation.x = -0.25;
+  g.add(capBadge);
+
+  return g;
+}
+
 export function buildPropObject(item: SceneItem): THREE.Group {
   const root = new THREE.Group();
   root.userData.itemId = item.id;
@@ -565,6 +754,11 @@ export function buildPropObject(item: SceneItem): THREE.Group {
     case 'person_seated': {
       const pose = item.kind.replace('person_', '') as 'standing' | 'presenting' | 'inspecting' | 'seated';
       root.add(buildPerson(pose, item.personStyle ?? 'accent', primary, accent));
+      break;
+    }
+
+    case 'person_delta': {
+      root.add(buildDeltaCharacter(primary, accent));
       break;
     }
 
