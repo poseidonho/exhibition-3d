@@ -67,6 +67,7 @@ export type PropKind =
   | 'person_presenting'
   | 'person_inspecting'
   | 'person_seated'
+  | 'person_delta'
   | 'plant'
   | 'brochure_rack'
   | 'stanchion'
